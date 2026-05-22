@@ -1,0 +1,267 @@
+/*
+ * styles.css
+ *
+ * General purpose:
+ * Contains the shared visual styles for the editor, preview, and editable LMS
+ * package. The production package receives a smaller learner-only stylesheet
+ * generated in src/exporter.js.
+ *
+ * Relation to the other files:
+ * - index.html and preview.html load this file directly.
+ * - src/exporter.js includes it in editable LMS packages.
+ * - src/view.js emits the class names styled here.
+ */
+
+:root {
+	color-scheme: light;
+	font-family: Arial, sans-serif;
+	line-height: 1.5;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	background: #f6f7f9;
+	color: #1f2933;
+	margin: 0;
+}
+
+button {
+	background: #ffffff;
+	border: 1px solid #b8c1cc;
+	border-radius: 6px;
+	color: #1f2933;
+	cursor: pointer;
+	font: inherit;
+	font-weight: 700;
+	min-height: 2.35rem;
+	padding: 0.45rem 0.75rem;
+}
+
+button:hover,
+button:focus-visible {
+	border-color: #2563a9;
+	outline: 3px solid rgba(37, 99, 169, 0.18);
+	outline-offset: 1px;
+}
+
+button:disabled {
+	cursor: not-allowed;
+	opacity: 0.45;
+}
+
+.app-shell {
+	min-height: 100vh;
+}
+
+.topbar {
+	align-items: center;
+	background: #ffffff;
+	border-bottom: 1px solid #d7dde6;
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	padding: 1rem 1.25rem;
+}
+
+.topbar h1,
+.json-panel h2,
+.course-header h1 {
+	margin: 0;
+}
+
+.eyebrow {
+	color: #4b5563;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0;
+	margin: 0 0 0.25rem;
+	text-transform: uppercase;
+}
+
+.toolbar,
+.add-row,
+.block-actions,
+.status-line {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.status-line {
+	background: #eef2f7;
+	border-bottom: 1px solid #d7dde6;
+	color: #374151;
+	font-size: 0.92rem;
+	padding: 0.65rem 1.25rem;
+}
+
+.workspace {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem);
+	padding: 1rem;
+}
+
+.editor-panel,
+.json-panel,
+.course {
+	background: #ffffff;
+	border: 1px solid #d7dde6;
+	border-radius: 8px;
+}
+
+.editor-panel {
+	display: grid;
+	gap: 1rem;
+	padding: 1rem;
+}
+
+.page-surface {
+	display: grid;
+	gap: 1rem;
+	margin: 0 auto;
+	max-width: 900px;
+	width: 100%;
+}
+
+.page-title {
+	font-size: 2rem;
+	line-height: 1.2;
+	margin: 0;
+}
+
+.block-list {
+	display: grid;
+	gap: 0.8rem;
+}
+
+.content-block {
+	border: 1px solid #d7dde6;
+	border-radius: 8px;
+	display: grid;
+	gap: 0.75rem;
+	padding: 0.85rem;
+}
+
+.block-header {
+	align-items: center;
+	border-bottom: 1px solid #edf0f4;
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	padding-bottom: 0.65rem;
+}
+
+.editable {
+	border-radius: 6px;
+	margin: 0;
+	min-height: 2.25rem;
+	padding: 0.35rem 0.45rem;
+}
+
+.editable:hover,
+.editable:focus {
+	background: #eef7ff;
+	outline: 2px solid #7eb6e6;
+}
+
+.heading-field {
+	font-size: 1.35rem;
+	line-height: 1.25;
+}
+
+.note-block {
+	background: #f1f8f4;
+	border-left: 4px solid #2f7d4f;
+	display: grid;
+	gap: 0.5rem;
+	padding: 1rem;
+}
+
+.json-panel {
+	align-self: start;
+	display: grid;
+	gap: 0.75rem;
+	padding: 1rem;
+	position: sticky;
+	top: 1rem;
+}
+
+.json-panel pre {
+	background: #111827;
+	border-radius: 6px;
+	color: #f9fafb;
+	font-size: 0.85rem;
+	margin: 0;
+	max-height: calc(100vh - 11rem);
+	overflow: auto;
+	padding: 1rem;
+	white-space: pre-wrap;
+}
+
+.learner-only {
+	background: #f6f7f9;
+}
+
+.course-shell {
+	margin: 0 auto;
+	max-width: 900px;
+	padding: 2rem;
+}
+
+.course {
+	display: grid;
+	gap: 1rem;
+	padding: 2rem;
+}
+
+.course-content {
+	display: grid;
+	gap: 1rem;
+}
+
+.course h1,
+.course h2,
+.course p {
+	margin-top: 0;
+}
+
+@media (max-width: 900px) {
+	.topbar {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.workspace {
+		grid-template-columns: 1fr;
+	}
+
+	.json-panel {
+		position: static;
+	}
+}
+
+@media (max-width: 640px) {
+	.workspace,
+	.course-shell {
+		padding: 0.75rem;
+	}
+
+	.editor-panel,
+	.course {
+		padding: 1rem;
+	}
+
+	.block-header {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.page-title {
+		font-size: 1.6rem;
+	}
+}

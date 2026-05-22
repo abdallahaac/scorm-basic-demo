@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Preview</title>
+		<!--
+			preview.html is the learner preview shell.
+			src/preview.js reads temporary page JSON from localStorage and uses
+			src/view.js to render the same learner UI used by production export.
+		-->
+		<script type="module" src="./brightspace-core-bundle.js"></script>
+		<link rel="stylesheet" href="./styles.css" />
+	</head>
+	<body class="learner-only">
+		<main id="course" class="course-shell"></main>
+		<script type="module" src="./src/preview.js"></script>
+	</body>
+</html>
